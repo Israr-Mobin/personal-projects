@@ -1,0 +1,12 @@
+# .gitignore
+.env
+instance/
+venv/
+/env/
+*.pyc
+__pycache__/
+instance/
+migrations/
+.DB_Store
+.env.local
+.env.production

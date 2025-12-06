@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+    <title>Add New Expense</title>
+{% endblock %}
+
+{% block main %}
+
+    {% if expense_name %}
+        <div class="alert alert-success" role="alert">
+            Expense "{{ expense_name }}" added successfully!
+        </div>
+    {% else %}
+        <header>
+            <div class="head1" style="display: flex; align-items: center; justify-items: center">
+                <button style="margin-right: auto;" onclick="window.location.href='/'"><</button>
+                <select id="walletSelect" style="margin-left: auto; align-self: center;">
+                    <option value="Personal" data-icon="wallet-icon fas fa-wallet" selected disabled>Personal</option>
+                </select>
+            </div>
+            <div class="head2" style="display: flex; align-items: center; justify-items: center">
+                <div class="income" style="border: ipx solid black; padding: 50px;">Income</div>
+                <div class="expense" style="border: ipx solid black; padding: 50px;">Exepnse</div>
+            </div>
+        </header>
+        <body>
+            <
+        
+            <!-- Form -->
+            <form method="POST" action="/add">
+                {{ form.hidden_tag() }}
+
+                {{ form.expense_name.label }}
+                {{ form.expense_name() }}
+                {{ form.submit() }}
+            </form>
+        </body>
+    {% endif %}
+    
+    <script src="{{ url_for('static', filename='js/expenseSelect2.js') }}"></script>
+{% endblock %}

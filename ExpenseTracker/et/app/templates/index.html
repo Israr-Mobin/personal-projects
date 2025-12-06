@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+    <title>Personal Expense Tracker</title>
+
+    <!--Custom css-->
+    <link href="{{ url_for('static', filename='css/date.css') }}" rel="stylesheet">
+    <!--Custom js-->
+    <script type="module" src="{{ url_for('static', filename='js/date.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/floatingBtn.js') }}"></script>
+{% endblock %}
+
+{% block main %}
+    <div class="main-page">
+        <!-- Calendar -->
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <div class="reset-calendar"><i class="fas fa-calendar-day" id="resetCalendar"></i></div>
+           
+                <div class="view-selector">
+                    <select id="viewSelect">
+                        <option value="daily" data-icon="fas fa-calendar-day">Daily</option>
+                        <option value="weekly" data-icon="fas fa-calendar-week">Weekly</option>
+                        <option value="monthly" data-icon="fas fa-calendar-alt" selected>Monthly</option>
+                        <option value="yearly" data-icon="fas fa-calendar">Yearly</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+        
+            <div class="date-navigation">
+                <div class="date-display" id="dateDisplay">
+                    <button id="prevDisplayBtn" class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="selected-display-date" id="selectedDisplayDate">August</div>
+                    <button id="nextDisplayBtn" class="next-btn"><i class="fas fa-chevron-right" ></i></button>
+                </div>
+            </div>
+
+            <!--Income, Exepense, Total-->
+            <div class="expense-summary">
+                <div class="summary-grid">
+                    <div class="summary-header">Income</div>
+                    <div class="summary-header">Expense</div>
+                    <div class="summary-header">Total</div>
+
+                    <div class="summary-amount income">$0</div>
+                    <div class="summary-amount expense">$0</div>
+                    <div class="summary-amount total">$0</div>
+
+                    <div class="divider"></div>
+
+                    <div class="daily-average">~$0 Daily</div>
+                    <div class="daily-average">~$0 Daily</div>
+                    <div class="daily-average">~$0 Daily</div>
+                </div>
+            </div>
+
+            <div class="calendar-view" id="calendarView">
+                <!--Drop down display after click the initial date display-->
+                <div class="drop-down-display" id="dropDownDisplay">
+                    <div class="date-selector" id="dateSelector">
+                        <button id="prevDropBtn"><i class="fas fa-chevron-left"></i></button>
+                        <div class="current-drop-down-date" id="currentDropDownDate">2025</div>
+                        <button id="nextDropBtn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Daily view -->
+                <div class="daily-view" id="dailyView">
+                    <div class="day-grid" id="weekdayHeaders"></div>
+                    <div class="day-grid" id="dayGrid"></div>
+                </div>
+
+                <!-- Weekly view -->
+                <div class="weekly-view" id="weeklyView">
+                    <div class="week-grid" id="weekGrid"></div>
+                </div>
+
+                <!-- Monthly view -->
+                <div class="monthly-view" id="monthlyView">
+                    <div class="month-grid" id="monthGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Yearly view -->
+            <div class="yearly-view" id="yearlyView">
+                <div class="year-grid" id="yearGrid"></div>
+            </div>
+
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon"><i class="fas fa-receipt"></i></div>
+                <h3>No Transaction</h3>
+                <p>Tap + to add new transaction.</p>
+            </div>
+
+            <!-- Create/Add new income/expense -->
+            <button class="floating-btn">+</button>
+           
+        </div>
+    </div>
+
+    <!--select2 java dropdown view selector-->
+    <script src="{{ url_for('static', filename='js/select2.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Welcome - Select Your Currency
+{% endblock %}
+
+{% block main %}
+    <div class="container">
+        <div class="header">
+            <h1>Select Your Currency</h1>
+        </div>
+
+        <div class="content">
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    <label for="currency">Choose your preferred currency:</label>
+                    <select id="currency" name="currency" class="form-control">
+                        {% for value, label, symbol in form.currency.choices %}
+                            <option default="true"></option>
+                            <option value='{{ value }}' data-flag='{{ label|safe }}' data-symbol="{{ symbol }}">{{ label|striptags }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {{ form.submit(class="btn") }}
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>Your financial data will be stored in this currency</p>
+        </div>
+    </div>
+    
+    <!--select2 dropdown currency selector-->
+    <script src="{{ url_for('static', filename='js/select2.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+expense_tracker/
+├── app/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── routes.py
+│   ├── auth.py
+│   ├── templates/
+│   │   ├── base.html
+│   │   ├── index.html
+│   │   ├── login.html
+│   │   ├── signup.html
+|   |   ├── dashboard.html
+│   │   └── expenses/
+|   |       |── add_currency.html
+|   |       |── currency_select.html
+|   |
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   └── utils/
+│       ├── data_processing.py
+│       └── visualization.py
+├── migrations/
+├── instance/
+├── tests/
+├── venv/ (or .venv - should be in .gitignore)
+├── .env
+├── .gitignore
+├── config.py
+├── requirements.txt
+└── run.py

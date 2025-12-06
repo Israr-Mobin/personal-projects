@@ -1,0 +1,316 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:  none;
+}
+/* Date shown on the screen */
+.date-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.date-display:hover {
+    cursor: pointer;
+}
+.date-display button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #4b6cb7;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+}
+.date-display button:hover {
+    background-color: #e9ecef;
+}
+.selected-display-date {
+    margin: auto;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #212529;
+    text-align: center;
+    min-width: 200px;
+}
+/* year-picker grid */
+.calendar-view {
+    background-color: white;
+    border-top: 1px solid #dee2e6;
+    padding: 20px;
+    display: none;
+}
+.date-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.date-selector button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #4b6cb7;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+}
+.date-selector button:hover {
+    background-color: #e9ecef;
+}
+.current-drop-down-date {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #212529;
+}
+/* day grid */
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.weekday-headers {
+    text-align: center;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 5px;
+}
+.day-cell {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.day-cell:hover{
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+.day-cell.current {
+    background: linear-gradient(to right, black, #6c80a9);
+    color: white;
+}
+/* week grid */
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+.week-cell {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.week-cell:hover{
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+.week-cell.current {
+    background: linear-gradient(to right, black, #6c80a9);
+    color: white;
+}
+/* month grid */
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.month-cell {
+    padding: 12px 5px;
+    text-align: center;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+.month-cell:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}  
+.month-cell.current {
+    background: linear-gradient(to right, black, #6c80a9);
+    color: white;
+}
+/* year grid */
+.year-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    border: 1px solid #f8f9fa;
+}
+.year-cell {
+    padding: 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.year-cell:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.month-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #182848;
+    margin-bottom: 5px;
+}
+.metrics-container {
+    display: flex;
+    flex-direction: column;
+    padding-right: 350px;
+    gap: 12px;
+}
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+}
+.arrow.income, .arrow.expense, .arrow.total {
+    font-size: 1.4rem;
+}
+
+
+/* Income, Expense, Total */
+.expense-summary {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 10px;
+}
+.summary-header {
+    font-weight: 600;
+    color: #495057;
+    padding: 10px 0;
+    text-transform: uppercase;
+}
+.summary-amount {
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 5px 0;
+}
+.income {
+    color: #2ecc71;
+}
+.expense {
+    color: #e74c3c;
+}
+.total {
+    color: #3498db;
+}
+.divider {
+    grid-column: 1 / 4;
+    height: 1px;
+    background-color: #dee2e6;
+    margin: 10px 0;
+}
+.daily-average {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin: 5px 0;
+}
+
+/* header calendar */
+.calendar-header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* reset calendar icon */
+.reset-calendar {
+    margin-top: 7px;
+    margin-right: 10px;
+}
+#resetCalendar:hover {
+    cursor: pointer;
+    transform: translateY(-1px);
+}
+
+/* View selector */
+#viewSelect, .view-selector {
+    margin-top: 5px;
+    align-items: center;
+    width: 110px;
+}
+.option-with-icon i {
+    text-align: left;
+}
+.select2-container .select2-selection--single {
+  border: none;
+  background: none;
+}
+.select2-container .select2-selection__arrow {
+    display: none;  /* hide the arrow */
+}
+
+/* empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.empty-state.hidden {
+  display: none;/* no need but for education purposes */
+}
+
+.empty-state-icon {
+  font-size: 64px;
+  color: #6c757d;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  color: #343a40;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #6c757d;
+  margin-bottom: 20px;
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 80px;
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    background: linear-gradient(to right, black, #6c80a9);
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.floating-btn:hover {
+  transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+

@@ -1,0 +1,11 @@
+Project: Personal Expense Tracker.
+
+Use Libraries like:
+    pandas:
+        for data menapulation.
+    matplotlib:
+        for visualizations like graphs and charts.
+    Flask:
+        for user interface.
+
+
