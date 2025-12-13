@@ -1,263 +1,263 @@
 :root {
-    --bg-color: #171717;
-    --text-color: #ffffff;
-    --text-muted: #a3a3a3;
-    --secondary-bg: #262626;
-    --accent-color: #ff9fa0; /* Soft Pink for Expense */
-    --income-color: #22c55e; /* Green for Income */
-    --yellow-accent: #facc15;
-    --border-color: #333333;
-    --font-family: 'Inter', sans-serif;
+  --bg-color: #171717;
+  --text-color: #ffffff;
+  --text-muted: #a3a3a3;
+  --secondary-bg: #262626;
+  --accent-color: #ff9fa0; /* Soft Pink for Expense */
+  --income-color: #22c55e; /* Green for Income */
+  --yellow-accent: #facc15;
+  --border-color: #333333;
+  --font-family: 'Inter', sans-serif;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-family);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .container {
-    max-width: 480px;
-    margin: 0 auto;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
 }
 
 /* Header */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 16px 16px;
 }
 
 .icon-btn {
-    background-color: none;
-    border: none;
-    color: var(--text-color);
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 50%;
-    transition: background 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .icon-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .account-selector {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 6px 12px;
-    border-radius: 20px;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
 }
 
 .wallet-icon-wrapper {
-    background-color: var(--yellow-accent);
-    border-radius: 4px;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: var(--yellow-accent);
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .account-selector span {
-    font-size: 14px;
-    font-weight: 500;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 /* Toggle Switch */
 .toggle-container {
-    margin: 8px 16px;
-    background-color: var(--secondary-bg);
-    padding: 4px;
-    border-radius: 99px;
-    position: relative;
-    display: flex;
-    height: 48px;
+  margin: 8px 16px;
+  background-color: var(--secondary-bg);
+  padding: 4px;
+  border-radius: 99px;
+  position: relative;
+  display: flex;
+  height: 48px;
 }
 
 .toggle-bg {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(50% - 4px);
-    background-color: var(--accent-color);
-    border-radius: 99px;
-    transition: transform 0.3s ease;
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background-color: var(--accent-color);
+  border-radius: 99px;
+  transition: transform 0.3s ease;
 }
 
 .toggle-bg.income {
-    background-color: var(--bg-color); /* Income usually keeps dark or white bg, or we can make it green? sticking to design */
-    transform: translateX(0);
+  background-color: var(--income-color); /* Income usually keeps dark or white bg, or we can make it green? sticking to design */
+  transform: translateX(0);
 }
 
-.toggle-bg-expense {
-    background-color: var(--accent-color);
-    transform: translateX(100%); /* Moves to the right */
+.toggle-bg.expense {
+  background-color: var(--accent-color);
+  transform: translateX(100%); /* Moves to the right */
 }
 
-/* Fix for the toggle logic in J5 to mathc visuals */
+/* Fix for the toggle logic in JS to match visuals */
 .toggle-btn {
-    flex: 1;
-    border: none;
-    background: none;
-    color: var(--text-muted);
-    z-index: 1;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: color 0.3s;
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  z-index: 1;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
 }
 
 .toggle-btn.active {
-    color: #000; /* Text on the pink/active background should be dark */
+  color: #000000; /* Text on the pink/active background should be dark */
 }
 
-.toggle-btn.income.active {
-    color: var(--text-color); /* Text on dark side */
+.toggle-btn.income-active {
+  color: var(--text-color); /* Text on dark side */
 }
 
 /* Amount Display */
 .amount-display {
-    display: flex;
-    justify-content: flex-end;
-    padding: 48px 16px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 48px 16px;
 }
 
 .amount {
-    font-size: 48px;
-    font-weight: 500;
-    color: var(--income-color);
+  font-size: 48px;
+  font-weight: 500;
+  color: var(--accent-color);
 }
 
-.amount .income {
-    color: var(--income-color);
+.amount.income {
+  color: var(--income-color);
 }
 
 /* List Items */
 .list-group {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .list-item {
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    border-bottom: 1px solid var(--border-color);
-    cursor: pointer;
-    gap: 16px;
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  gap: 16px;
 }
 
 .list-item:active {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .icon-wrapper {
-    width: 32px;
-    display: flex;
-    justify-content: center;
-    position: relative;
+  width: 32px;
+  display: flex;
+  justify-content: center;
+  position: relative;
 }
 
 .icon-wrapper .plus-badge {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    background-color: var(--bg-color);
-    border: 1px solid var(--text-muted);
-    border-radius: 50%;
-    width: 12px;
-    height: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 8pc;
-    color: var(--text-muted);
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--text-muted);
 }
 
 .folder-icon-bg {
-    background-color: var(--yellow-accent);
-    padding: 6px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: var(--yellow-accent);
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .item-label {
-    flex: 1;
-    font-size: 16px;
+  flex: 1;
+  font-size: 16px;
 }
 
 .item-value {
-    color: var(--text-muted);
-    font-size: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .remark-input {
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 16px;
-    flex: 1;
-    outline: none;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 16px;
+  flex: 1;
+  outline: none;
 }
 
 .remark-input::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.3);
 }
 
 /* Footer */
 footer {
-    padding: 16px;
-    margin-top: auto;
-    margin-bottom: 16px;
+  padding: 16px;
+  margin-top: auto;
+  margin-bottom: 16px;
 }
 
 .save-btn {
-    width: 100%;
-    background-color: var(--secondary-bg);
-    color: var(--text-color);
-    border: none;
-    padding: 16px;
-    border-radius: 99px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
+  width: 100%;
+  background-color: var(--secondary-bg);
+  color: var(--text-color);
+  border: none;
+  padding: 16px;
+  border-radius: 99px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .save-btn:hover {
-    background-color: #333;
+  background-color: #333;
 }
 
-/* Utility for icons */
+/* Utility for Icons */
 svg {
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
