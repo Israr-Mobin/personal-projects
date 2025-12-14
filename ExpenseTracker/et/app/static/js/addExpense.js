@@ -13,13 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Move background to left (assuming left is income in design, right is expense)
       // Actually based on my CSS: 
       // Expense (default) -> Right (pink)
-      // Income -> Left (dark/default)
+      // Income -> Left (lightgreen/default)
       
       toggleBg.style.transform = 'translateX(0)';
       toggleBg.style.backgroundColor = 'var(--income-color)'; 
       
       incomeBtn.classList.add('active');
-      incomeBtn.style.color = 'var(--text-color)';
+      incomeBtn.style.color = '#000000'; // Black text on lightgreen bg
       
       expenseBtn.classList.remove('active');
       expenseBtn.style.color = 'var(--text-muted)';
