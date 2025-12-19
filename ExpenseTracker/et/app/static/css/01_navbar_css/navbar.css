@@ -1,0 +1,75 @@
+:root {
+  --bg-color: #171717;
+  --text-color: #ffffff;
+  --text-muted: #a3a3a3;
+  --secondary-bg: #262626;
+  --accent-color: #ff9fa0; /* Soft Pink for Expense */
+  --income-color: #22c55e; /* Green for Income */
+  --yellow-accent: #facc15;
+  --border-color: #333333;
+  --font-family: 'Inter', sans-serif;
+  --nav-height: 60px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background-color: var(--secondary-bg);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  z-index: 20;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav-item svg {
+  stroke: currentColor;
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item.active {
+  color: var(--text-color);
+}
+
+/* SVG Utility */
+svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.plus-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-muted);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--text-muted);
+}
