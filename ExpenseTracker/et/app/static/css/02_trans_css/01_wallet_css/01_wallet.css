@@ -15,8 +15,8 @@
 .wallet-icon-wrapper {
   background-color: var(--yellow-accent);
   border-radius: 4px;
-  width: 20px;
-  height: 20px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;

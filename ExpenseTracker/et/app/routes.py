@@ -35,18 +35,18 @@ class CurrencyForm(FlaskForm):
 def homepage():
     ''' Render the homepage '''
 
-    if request.method == "POST":
-        # Render the homepage template
+    # if request.method == "POST":
+    # Render the homepage template
+    return render_template("index.html")
 
-        return render_template("index.html")
-    
-    form = CurrencyForm()
-    # Populate currency choices
-    form.currency.choices = currency.currencies()
-    if form.validate_on_submit():
-        # Store data on a session/database
-        pass
-    return render_template("expenses/currency_select.html", form=form)
+    # SHOW CURRENCY CHOICE
+    # form = CurrencyForm()
+    # # Populate currency choices
+    # form.currency.choices = currency.currencies()
+    # if form.validate_on_submit():
+    #     # Store data on a session/database
+    #     pass
+    # return render_template("expenses/currency_select.html", form=form)
 
 
 @main_bp.route("/add", methods=["GET", "POST"])
