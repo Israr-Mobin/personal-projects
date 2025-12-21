@@ -1,0 +1,39 @@
+<!--Componenet - wallet-->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Wallet</title>
+        <!--CSS - wallet-->
+        <link href="style.css" rel="stylesheet">
+        <!--JS - wallet-->
+        <script src="index.js"></script>
+    </head>
+    <body>
+        <!--Main wallet-->
+        <div class="account-selector" id="acountSelector">
+            <div class="wallet-icon-wrapper">
+                <svg width="32" height="32" viewBox="0 0 24 24" style="stroke: #000; fill: #000;"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V4"/></svg>
+            </div>
+            <span>Personal</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" style="stroke: #a3a3a3;"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        
+        <!-- ===== Overlay ===== -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- ===== Bottom Sheet ===== -->
+        <div class="sheet" id="sheet">
+            <div class="sheet-header">
+                <h3>Choose a Wallet</h3>
+                <button id="closeSheet">✕</button>
+            </div>
+
+            <div class="wallet-list" id="walletList"></div>
+
+            <div class="add-wallet" id="addWallet">
+                + Add New Wallet
+            </div>
+        </div>
+    </body>
+</html>
