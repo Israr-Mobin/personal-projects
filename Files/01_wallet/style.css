@@ -1,12 +1,16 @@
 :root {
-     --yellow-accent: #facc15;
+  --bg: #0f0f0f;
+  --card: #1c1c1c;
+  --muted: #9a9a9a;
+  --accent: #f6c453;
+  --border: #2a2a2a;
+  --yellow-accent: #facc15;
 }
 
 .account-selector {
   display: flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.1);
   padding: 6px 12px;
   border-radius: 20px;
   cursor: pointer;
@@ -20,6 +24,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+}
+
+/* ===== Top Bar ===== */
+.wallet-name {
+  font-weight: 600;
+}
+
+.wallet-currency {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 /* ===== Overlay ===== */
@@ -71,6 +91,72 @@
   color: white;
   font-size: 22px;
   cursor: pointer;
+}
+
+/* ===== Wallet List ===== */
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #222;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.wallet-item.active {
+  border-color: var(--accent);
+}
+
+.wallet-item .icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.wallet-info {
+  flex: 1;
+}
+
+.wallet-info .name {
+  font-weight: 600;
+}
+
+.wallet-info .currency {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.only-tag {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #333;
+  color: #ddd;
+}
+
+/* ===== Add Wallet ===== */
+.add-wallet {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #2a2a2a;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
 }
 
 

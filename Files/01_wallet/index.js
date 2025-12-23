@@ -1,3 +1,4 @@
+
 const wallets = [
   { name: "All Wallet", currency: "EUR", icon: "🌍" },
   { name: "Personal", currency: "GBP", icon: "💳" },
